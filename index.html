@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DRIP STORE — Streetwear</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-logo">DRIP<span>STORE</span></div>
+    <ul class="nav-links">
+      <li><a href="#inicio" class="nav-link active">Inicio</a></li>
+      <li><a href="#catalogo" class="nav-link">Catálogo</a></li>
+      <li><a href="#contacto" class="nav-link">Contacto</a></li>
+    </ul>
+    <button class="cart-btn" onclick="toggleCart()">
+      <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/>
+        <path d="M16 10a4 4 0 01-8 0"/>
+      </svg>
+      <span class="cart-count" id="cart-count">0</span>
+    </button>
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#inicio" onclick="toggleMenu()">Inicio</a>
+    <a href="#catalogo" onclick="toggleMenu()">Catálogo</a>
+    <a href="#contacto" onclick="toggleMenu()">Contacto</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+  <div class="hero-bg"></div>
+  <div class="hero-circle"></div>
+  <div class="hero-circle"></div>
+  <div class="hero-circle"></div>
+  <div class="hero-content">
+    <p class="hero-tag">Nueva colección 2026</p>
+    <h1 class="hero-title">VISTE<br/><em>tu</em><br/><strong>ACTITUD</strong></h1>
+    <p class="hero-sub">Streetwear auténtico. Calidad que se siente. Estilo que no expira.</p>
+    <div class="hero-btns">
+      <a href="#catalogo" class="btn-primary">Ver Colección</a>
+      <a href="#contacto" class="btn-outline">Contáctanos</a>
+    </div>
+  </div>
+  <div class="hero-number">26</div>
+  <div class="hero-scroll"><div class="hero-scroll-line"></div>scroll</div>
+</section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <div class="feature">
+      <div class="feature-icon">🚚</div>
+      <div>
+        <h4>Envío Gratis</h4>
+        <p>En pedidos mayores a $500</p>
+      </div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🔄</div>
+      <div>
+        <h4>Cambios Fáciles</h4>
+        <p>30 días para devolver</p>
+      </div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🔒</div>
+      <div>
+        <h4>Pago Seguro</h4>
+        <p>100% protegido</p>
+      </div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">✅</div>
+      <div>
+        <h4>Calidad Garantizada</h4>
+        <p>Telas premium</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATALOGO -->
+  <section class="catalogo" id="catalogo">
+    <div class="section-header">
+      <p class="section-tag">Lo más nuevo</p>
+      <h2 class="section-title">CATÁLOGO</h2>
+    </div>
+    <div class="filtros">
+      <button class="filtro-btn active" onclick="filtrar('todos', this)">Todos</button>
+      <button class="filtro-btn" onclick="filtrar('camisetas', this)">Camisetas</button>
+      <button class="filtro-btn" onclick="filtrar('pantalones', this)">Pantalones</button>
+      <button class="filtro-btn" onclick="filtrar('hoodies', this)">Hoodies</button>
+      <button class="filtro-btn" onclick="filtrar('accesorios', this)">Accesorios</button>
+    </div>
+    <div class="productos-grid" id="productos-grid"></div>
+  </section>
+
+  <!-- BANNER PROMO -->
+  <section class="promo-banner">
+  <div class="promo-particles">
+    <div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div>
+  </div>
+  <div class="promo-content">
+    <span class="promo-tag">Oferta limitada</span>
+    <h2>HASTA 40% OFF<br/><em>en hoodies</em></h2>
+    <a href="#catalogo" class="btn-primary">Ver Ofertas</a>
+  </div>
+  <div class="promo-deco">SALE</div>
+</section>
+
+  <!-- CONTACTO -->
+  <section class="contacto" id="contacto">
+    <div class="section-header">
+      <p class="section-tag">Escríbenos</p>
+      <h2 class="section-title">CONTACTO</h2>
+    </div>
+    <div class="contacto-wrapper">
+      <div class="contacto-info">
+        <h3>¿Tienes alguna duda?</h3>
+        <p>Estamos para ayudarte con tallas, pedidos, envíos y más.</p>
+        <ul>
+          <li>📍 San Pedro Sula, Honduras</li>
+          <li>📱 +504 9999-0000</li>
+          <li>✉️ hola@dripstore.hn</li>
+          <li>🕐 Lun–Sáb: 9am – 6pm</li>
+        </ul>
+      </div>
+      <form class="contacto-form" onsubmit="enviarForm(event)">
+        <div class="form-group">
+          <input type="text" id="nombre" placeholder="Tu nombre" required />
+        </div>
+        <div class="form-group">
+          <input type="email" id="email" placeholder="Tu correo" required />
+        </div>
+        <div class="form-group">
+          <input type="text" id="asunto" placeholder="Asunto" />
+        </div>
+        <div class="form-group">
+          <textarea id="mensaje" rows="4" placeholder="Tu mensaje..." required></textarea>
+        </div>
+        <button type="submit" class="btn-primary full-width">Enviar Mensaje</button>
+        <p class="form-success" id="form-success">✅ Mensaje enviado. ¡Gracias!</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="nav-logo">DRIP<span>STORE</span></div>
+        <p>Streetwear auténtico para quienes no siguen tendencias, las crean.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Tienda</h4>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#catalogo">Ofertas</a>
+        <a href="#contacto">Mi pedido</a>
+      </div>
+      <div class="footer-links">
+        <h4>Ayuda</h4>
+        <a href="#contacto">Contacto</a>
+        <a href="#">Política de cambios</a>
+        <a href="#">Envíos</a>
+      </div>
+    </div>
+   <div class="footer-bottom">
+  <p>© 2026 DRIPSTORE. Todos los derechos reservados.</p>
+  <div class="footer-gold-line"></div>
+</div>
+  </footer>
+
+  <!-- CARRITO LATERAL -->
+  <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+  <div class="cart-panel" id="cart-panel">
+    <div class="cart-header">
+      <h3>Tu Carrito</h3>
+      <button onclick="toggleCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <div class="cart-empty">Tu carrito está vacío 🛒</div>
+    </div>
+    <div class="cart-footer" id="cart-footer" style="display:none">
+      <div class="cart-total">
+        <span>Total:</span>
+        <span id="cart-total">$0.00</span>
+      </div>
+      <button class="btn-primary full-width" onclick="checkout()">Finalizar Compra</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
